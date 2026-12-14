@@ -39,11 +39,11 @@ status-website:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
-  customFootHtml: |
     <script>
     (function () {
       var emoji = /^[\s☀-➿⬀-⯿️‍]*(?:[\uD83C-\uD83E][\uDC00-\uDFFF][\s️‍]*)*/;
       function limpiar() {
+        if (document.title === "Spawnea") document.title = "Estado de Spawnea";
         document.querySelectorAll("main > article").forEach(function (a) {
           a.childNodes.forEach(function (n) {
             if (n.nodeType === 3 && n.textContent.trim() && emoji.test(n.textContent)) {
@@ -53,8 +53,8 @@ status-website:
           });
         });
       }
-      limpiar();
-      new MutationObserver(limpiar).observe(document.body, { childList: true, subtree: true, characterData: true });
+      new MutationObserver(limpiar).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      document.addEventListener("DOMContentLoaded", limpiar);
     })();
     </script>
   navbar:

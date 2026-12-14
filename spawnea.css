@@ -105,8 +105,8 @@ html body main header h1 {
 }
 html body main header .lead { margin: 0; max-width: 58ch; font-size: 17px; color: var(--sp-soft); }
 
-h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
-html body main h2 { font-size: 22px; margin: 0; }
+html body h1, html body h2, html body h3, html body h4 { font-weight: 700; letter-spacing: -0.01em; }
+html body main h2 { font-size: 22px; margin: 0; font-weight: 700; }
 html body main h3 { font-size: 15px; color: var(--sp-mut); opacity: 1; font-weight: 600; }
 a { color: inherit; }
 html body main p a, html body footer a { color: var(--sp-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(250 183 0 / 0.4); }
@@ -121,8 +121,12 @@ html body article {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.8);
   color: var(--sp-ink);
 }
+html body article.up, html body article.down, html body article.degraded {
+  border-left-width: 1px !important; border-left-color: var(--sp-line) !important;
+}
 html body article + article { margin-top: 10px; }
 html body article.down-active { background-color: #2a1516; border-color: rgb(229 102 107 / 0.45) !important; }
+html body main header h1 { font-weight: 800; }
 
 /* ---------- Resumen de arriba («Todo funciona…») ---------- */
 html body main > article {

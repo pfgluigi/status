@@ -1,0 +1,272 @@
+/* Estado de Spawnea: la página de estado con la estética de la tienda.
+   Paleta y piezas de la portada nueva (tarjeta del panel: punto con halo,
+   píldora de estado, cifras en Orbitron, selector dorado) y de la primera
+   maqueta de la tienda (luces verde y oro de fondo, etiqueta dorada). */
+
+:root {
+  color-scheme: dark;
+  --sp-bg: #0b0e0c;
+  --sp-bg2: #121815;
+  --sp-card: #141a17;
+  --sp-line: #26302a;
+  --sp-line-2: #2c3830;
+  --sp-ink: #eeeee9;
+  --sp-soft: #c9cbc2;
+  --sp-mut: #9da096;
+  --sp-gold: #fab700;
+  --sp-gold-ink: #16130a;
+  --sp-ok: #49cf82;
+  --sp-bad: #e5666b;
+
+  /* Variables del tema de Upptime */
+  --body-background-color: var(--sp-bg);
+  --body-text-color: var(--sp-ink);
+  --card-background-color: var(--sp-card);
+  --card-border-color: var(--sp-line);
+  --nav-background-color: rgb(11 14 12 / 0.78);
+  --nav-border-bottom-color: #1b221e;
+  --nav-current-border-bottom-color: var(--sp-gold);
+  --down-border-left-color: var(--sp-bad);
+  --down-background-color: #2a1516;
+  --degraded-border-left-color: var(--sp-gold);
+  --up-border-left-color: var(--sp-ok);
+  --tag-color: var(--sp-gold-ink);
+  --tag-up-background-color: var(--sp-ok);
+  --tag-down-background-color: var(--sp-bad);
+  --tag-degraded-background-color: var(--sp-gold);
+  --change-background-color: rgb(250 183 0 / 0.25);
+  --error-button-border-color: var(--sp-gold);
+  --error-button-background-color: var(--sp-gold);
+  --error-button-color: var(--sp-gold-ink);
+  --submit-button-border-color: var(--sp-gold);
+  --submit-button-background-color: var(--sp-gold);
+  --submit-button-color: var(--sp-gold-ink);
+  --code-color: var(--sp-ink);
+  --code-background-color: var(--sp-bg2);
+  --graph-opacity: 1;
+  --graph-filter: none;
+}
+
+html { background: var(--sp-bg); }
+
+html body {
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgb(73 207 130 / 0.10), transparent 60%),
+    radial-gradient(900px 460px at 92% 0%, rgb(250 183 0 / 0.07), transparent 55%),
+    var(--sp-bg);
+  background-attachment: fixed;
+  color: var(--sp-ink);
+  font: 16px/1.55 Geist, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 3rem;
+}
+
+::selection { background: var(--sp-gold); color: var(--sp-gold-ink); }
+:focus-visible { outline: 2px solid var(--sp-gold); outline-offset: 2px; border-radius: 6px; }
+
+html body .container { max-width: 980px; padding: 0 clamp(16px, 4vw, 32px); }
+
+/* ---------- Barra de arriba ---------- */
+html body nav {
+  position: sticky; top: 0; z-index: 10;
+  padding: 0;
+  margin-bottom: clamp(28px, 6vw, 56px);
+  font-weight: 500;
+  border-bottom: 1px solid var(--nav-border-bottom-color);
+  background: var(--nav-background-color);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html body nav .container { max-width: 980px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+html body nav .logo {
+  float: none; margin-right: auto; padding: 10px 0; gap: 10px;
+  color: var(--sp-ink); font-weight: 800; font-size: 17px; letter-spacing: -0.01em;
+}
+html body nav .logo img { height: 34px !important; margin-right: 0 !important; border-radius: 0 !important; }
+html body nav ul { justify-content: flex-end; gap: 4px; }
+html body nav a { padding: 22px 12px !important; color: var(--sp-mut); font-size: 14px; transition: color 0.17s; }
+html body nav a:hover { color: var(--sp-ink); }
+html body nav a[aria-current] { color: var(--sp-gold); border-bottom: 2px solid var(--sp-gold); }
+html body nav .logo, html body nav .logo:hover { color: var(--sp-ink); }
+
+/* ---------- Cabecera ---------- */
+html body main header { margin-bottom: 28px; }
+html body main header::before {
+  content: "Estado en directo";
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 14px;
+  font: 700 11px/1 Orbitron, Geist, sans-serif;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-gold);
+}
+html body main header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 5vw, 48px); line-height: 1.06;
+  font-weight: 800; letter-spacing: -0.025em; text-wrap: balance;
+}
+html body main header .lead { margin: 0; max-width: 58ch; font-size: 17px; color: var(--sp-soft); }
+
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
+html body main h2 { font-size: 22px; margin: 0; }
+html body main h3 { font-size: 15px; color: var(--sp-mut); opacity: 1; font-weight: 600; }
+a { color: inherit; }
+html body main p a, html body footer a { color: var(--sp-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(250 183 0 / 0.4); }
+
+/* ---------- Tarjetas (todas) ---------- */
+html body article {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid var(--sp-line) !important;
+  border-radius: 16px;
+  background-color: rgb(20 26 23 / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  color: var(--sp-ink);
+}
+html body article + article { margin-top: 10px; }
+html body article.down-active { background-color: #2a1516; border-color: rgb(229 102 107 / 0.45) !important; }
+
+/* ---------- Resumen de arriba («Todo funciona…») ---------- */
+html body main > article {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px;
+  font-weight: 700; font-size: 16px;
+  margin-bottom: 40px;
+  background-image: linear-gradient(90deg, rgb(73 207 130 / 0.12), transparent 62%);
+}
+html body main > article::before {
+  content: ""; flex: none;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--sp-ok);
+  box-shadow: 0 0 0 5px rgb(73 207 130 / 0.16);
+  animation: sp-pulse 2.4s ease-in-out infinite;
+}
+html body main > article::after {
+  content: "Cada 5 minutos";
+  margin-left: auto; padding: 4px 10px;
+  font-size: 12px; font-weight: 600; color: var(--sp-mut);
+  border: 1px solid var(--sp-line); border-radius: 999px;
+}
+html body main > article.down { background-image: linear-gradient(90deg, rgb(229 102 107 / 0.14), transparent 62%); }
+html body main > article.down::before { background: var(--sp-bad); box-shadow: 0 0 0 5px rgb(229 102 107 / 0.18); }
+html body main > article.degraded { background-image: linear-gradient(90deg, rgb(250 183 0 / 0.12), transparent 62%); }
+html body main > article.degraded::before { background: var(--sp-gold); box-shadow: 0 0 0 5px rgb(250 183 0 / 0.16); }
+
+@keyframes sp-pulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgb(73 207 130 / 0.16); }
+  50% { box-shadow: 0 0 0 8px rgb(73 207 130 / 0.04); }
+}
+
+/* ---------- «Estado actual» y el selector de periodo ---------- */
+html body main .f { gap: 12px; margin-bottom: 16px; }
+html body main form.r {
+  display: inline-flex; padding: 3px; gap: 2px;
+  border: 1px solid var(--sp-line); border-radius: 999px; background: var(--sp-bg2);
+}
+html body main form.r label {
+  display: block; margin: 0 !important; padding: 6px 13px; border-radius: 999px;
+  font: 600 13px/1.2 Geist, sans-serif; color: var(--sp-mut); cursor: pointer;
+  transition: color 0.17s, background 0.17s;
+}
+html body main form.r label:hover { color: var(--sp-ink); }
+html body main form.r input:checked + label { background: var(--sp-gold); color: var(--sp-gold-ink); font-weight: 700 !important; }
+
+/* ---------- Cada servicio ---------- */
+html body section.live-status { display: grid; gap: 12px; }
+@media (min-width: 760px) { html body section.live-status { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html body section.live-status article + article { margin-top: 0; }
+
+html body section.live-status article {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px;
+  padding: 16px 18px 18px;
+  background-image: none !important;
+  overflow: hidden; isolation: isolate;
+  transition: border-color 0.17s, transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+}
+html body section.live-status article:hover { border-color: #4a5a50 !important; transform: translateY(-2px); }
+
+/* La gráfica de la semana, en verde y fundida por la izquierda */
+html body section.live-status article::before {
+  content: ""; position: absolute; z-index: -1; inset: 34% 0 0 30%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(73 207 130 / 0.02), rgb(73 207 130 / 0.30));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%), var(--background);
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 55%), var(--background);
+  mask-size: 100% 100%, 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+html body section.live-status article.down::before { background: linear-gradient(to top, rgb(229 102 107 / 0.02), rgb(229 102 107 / 0.32)); }
+html body section.live-status article.degraded::before { background: linear-gradient(to top, rgb(250 183 0 / 0.02), rgb(250 183 0 / 0.30)); }
+
+html body section.live-status h4 {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0; font-size: 15px; font-weight: 700;
+}
+html body section.live-status h4 .icon { display: none; }
+html body section.live-status h4::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sp-ok); box-shadow: 0 0 0 4px rgb(73 207 130 / 0.15);
+}
+html body section.live-status h4::after {
+  content: "Funciona"; margin-left: auto;
+  padding: 3px 9px; border-radius: 6px;
+  font-size: 12px; font-weight: 600;
+  color: var(--sp-ok); background: rgb(73 207 130 / 0.12);
+}
+html body section.live-status article.down h4::before { background: var(--sp-bad); box-shadow: 0 0 0 4px rgb(229 102 107 / 0.18); }
+html body section.live-status article.down h4::after { content: "Caído"; color: var(--sp-bad); background: rgb(229 102 107 / 0.14); }
+html body section.live-status article.degraded h4::before { background: var(--sp-gold); box-shadow: 0 0 0 4px rgb(250 183 0 / 0.16); }
+html body section.live-status article.degraded h4::after { content: "Lento"; color: var(--sp-gold); background: rgb(250 183 0 / 0.12); }
+
+html body section.live-status article > div {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 12.5px; color: var(--sp-mut);
+}
+html body section.live-status .data {
+  padding: 0 !important; background: none !important;
+  font: 700 20px/1.2 Orbitron, Geist, sans-serif; font-variant-numeric: tabular-nums;
+  color: var(--sp-ink); letter-spacing: 0.01em;
+}
+
+/* ---------- Incidencias, mantenimientos y páginas de cada servicio ---------- */
+html body main section { margin-bottom: 2rem; }
+html body .tag {
+  padding: 3px 9px; border-radius: 999px;
+  font: 700 11px/1.4 Geist, sans-serif; margin-top: 0;
+}
+html body main dl dt { color: var(--sp-mut); font-weight: 600; font-size: 13px; }
+html body main dl dd { font: 700 18px/1.3 Orbitron, Geist, sans-serif; }
+html body main img { max-width: 100%; }
+html body main img.graph,
+html body main article img:not(.icon) { border-radius: 10px; filter: hue-rotate(-24deg) saturate(1.1); opacity: 0.85; }
+
+html body a.error-button,
+html body .submit-button,
+html body main button {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 999px; border: 0 !important;
+  background: linear-gradient(180deg, #ffd340, var(--sp-gold));
+  color: var(--sp-gold-ink); font: 700 14px Geist, sans-serif; text-decoration: none;
+  cursor: pointer;
+}
+html body main input[type="text"], html body main input[type="password"] {
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--sp-line); background: var(--sp-bg2); color: var(--sp-ink);
+  font: 14px Geist, sans-serif;
+}
+
+/* ---------- Pie ---------- */
+html body footer { margin-top: 56px; opacity: 1; font-size: 13px; color: var(--sp-mut); }
+
+@media (max-width: 560px) {
+  html body nav a { padding: 18px 8px !important; }
+  html body nav .logo span, html body nav .logo div { display: none; }
+  html body main > article::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

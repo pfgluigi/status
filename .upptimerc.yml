@@ -20,38 +20,110 @@ sites:
     url: eu2.spawnea.com
     port: 8080
 
+# Aspecto: assets/spawnea.css (estética de la tienda), logo e icono en assets/.
 status-website:
   cname: status.spawnea.com
-  name: Estado de Spawnea
-  introTitle: "Estado de Spawnea"
-  introMessage: Cómo están ahora mismo la tienda, el panel y las máquinas de los servidores de juego. Se comprueba cada 5 minutos.
+  name: Spawnea
+  logoUrl: https://status.spawnea.com/logo.webp
+  favicon: https://status.spawnea.com/favicon.png
+  faviconSvg: https://status.spawnea.com/favicon.png
+  themeUrl: https://status.spawnea.com/spawnea.css
+  introTitle: "¿Va todo bien?"
+  introMessage: Cómo están ahora mismo la tienda, el panel y las máquinas de los servidores de juego. Lo comprobamos cada 5 minutos.
+  metaTags:
+    - name: theme-color
+      content: "#0b0e0c"
+    - name: description
+      content: Estado en directo de la tienda, el panel y los servidores de juego de Spawnea.
+  customHeadHtml: |
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  customFootHtml: |
+    <script>
+    (function () {
+      var emoji = /^[\s☀-➿⬀-⯿️‍]*(?:[\uD83C-\uD83E][\uDC00-\uDFFF][\s️‍]*)*/;
+      function limpiar() {
+        document.querySelectorAll("main > article").forEach(function (a) {
+          a.childNodes.forEach(function (n) {
+            if (n.nodeType === 3 && n.textContent.trim() && emoji.test(n.textContent)) {
+              var t = n.textContent.replace(emoji, "");
+              if (t !== n.textContent) n.textContent = t;
+            }
+          });
+        });
+      }
+      limpiar();
+      new MutationObserver(limpiar).observe(document.body, { childList: true, subtree: true, characterData: true });
+    })();
+    </script>
   navbar:
     - title: Estado
       href: /
     - title: Tienda
       href: https://spawnea.com
+    - title: Panel
+      href: https://panel.spawnea.com
 
 i18n:
+  locale: es-ES
   up: Funciona
   down: Caído
   degraded: Lento
-  allSystemsOperational: Todo funciona con normalidad
-  degradedPerformance: Algo va más lento de lo normal
-  completeOutage: Caída total
-  partialOutage: Caída parcial
-  liveStatus: Estado actual
-  pastIncidents: Incidencias anteriores
-  noIncidents: Sin incidencias
-  activeIncidents: Incidencias activas
-  incidentReport: "Incidencia #$NUMBER →"
-  responseTime: Tiempo de respuesta
-  responseTimeDay: Tiempo de respuesta (24 horas)
-  responseTimeWeek: Tiempo de respuesta (7 días)
-  responseTimeMonth: Tiempo de respuesta (30 días)
-  responseTimeYear: Tiempo de respuesta (1 año)
-  overallUptime: "Disponibilidad: $UPTIME"
-  averageResponseTime: "Respuesta media: $TIME ms"
   ms: ms
   loading: Cargando
   navGitHub: GitHub
-  footer: Página de estado de Spawnea.
+  footer: "Spawnea · Servidores de juegos. [Ir a la tienda](https://spawnea.com)"
+  activeIncidents: Incidencias activas
+  allSystemsOperational: Todo funciona con normalidad
+  incidentReport: "Incidencia #$NUMBER →"
+  activeIncidentSummary: Abierta el $DATE · $POSTS mensajes
+  incidentTitle: Incidencia $NUMBER
+  incidentDetails: Detalles de la incidencia
+  incidentFixed: Resuelta
+  incidentOngoing: En curso
+  incidentOpenedAt: Abierta el
+  incidentClosedAt: Cerrada el
+  incidentViewOnGitHub: Ver y seguir en GitHub
+  incidentCommentSummary: Publicado el $DATE por $AUTHOR
+  incidentBack: ← Volver a todas las incidencias
+  pastIncidents: Incidencias anteriores
+  pastIncidentsResolved: Resuelta en $MINUTES minutos · $POSTS mensajes
+  liveStatus: Estado actual
+  overallUptime: "Disponibilidad: $UPTIME"
+  overallUptimeTitle: Disponibilidad
+  averageResponseTime: "Respuesta media: $TIME ms"
+  averageResponseTimeTitle: Respuesta media
+  sevelDayResponseTime: Tiempo de respuesta en 7 días
+  responseTimeMs: Tiempo de respuesta (ms)
+  rateLimitExceededTitle: Demasiadas consultas
+  rateLimitExceededIntro: Has hecho muchas consultas en la última hora y GitHub nos pide esperar un poco antes de mostrar más datos.
+  rateLimitExceededWhatDoesErrorMean: ¿Qué significa?
+  rateLimitExceededErrorMeaning: Esta página lee el estado en directo desde GitHub, que limita cuántas consultas puede hacer cada dirección por hora.
+  rateLimitExceededErrorHowCanFix: ¿Cómo se arregla?
+  rateLimitExceededErrorFix: Espera una hora y vuelve a entrar. Si tienes cuenta de GitHub, también puedes poner tu propio token aquí abajo.
+  rateLimitExceededGeneratePAT: Cómo crear un token de GitHub
+  rateLimitExceededHasSet: Tienes un token guardado.
+  rateLimitExceededRemoveToken: Quitar el token
+  rateLimitExceededGitHubPAT: Token de GitHub
+  rateLimitExceededCopyPastePAT: Pega tu token
+  rateLimitExceededSaveToken: Guardar el token
+  errorTitle: Algo ha fallado
+  errorIntro: No hemos podido cargar el estado ahora mismo.
+  errorText: Prueba otra vez en un momento.
+  errorHome: Volver al inicio
+  pastScheduledMaintenance: Mantenimientos anteriores
+  scheduledMaintenance: Mantenimiento programado
+  scheduledMaintenanceSummaryStarted: Empezó el $DATE · $DURATION minutos
+  scheduledMaintenanceSummaryStarts: Empieza el $DATE · $DURATION minutos
+  startedAt: Empezó el
+  startsAt: Empieza el
+  duration: Duración
+  durationMin: $DURATION minutos
+  incidentCompleted: Terminado
+  incidentScheduled: Programado
+  duration24H: 24 h
+  duration7D: 7 días
+  duration30D: 30 días
+  duration1Y: 1 año
+  durationAll: Todo

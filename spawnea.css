@@ -241,6 +241,10 @@ html body .tag {
   padding: 3px 9px; border-radius: 999px;
   font: 700 11px/1.4 Geist, sans-serif; margin-top: 0;
 }
+/* La gráfica de cada servicio (lienzo) sale en verde agua: al verde de la tienda */
+html body main canvas { filter: hue-rotate(-24deg) saturate(1.15); }
+html body main dl { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+html body main dl dd { margin: 0; }
 html body main dl dt { color: var(--sp-mut); font-weight: 600; font-size: 13px; }
 html body main dl dd { font: 700 18px/1.3 Orbitron, Geist, sans-serif; }
 html body main img { max-width: 100%; }

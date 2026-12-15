@@ -55,7 +55,7 @@
 
   // ---- La escena de la mascota en la cabecera (motor de las guías de la tienda) ----
   var ORDEN = ["Tienda", "Panel de control", "Servidores de juego eu1", "Servidores de juego eu2"];
-  var jugador = null, lienzo = null, escena = null, firma = "";
+  var jugador = null, lienzo = null, escena = null, firma = "", ZOOM = 1.0;
   function estados() {
     if (!resumen) return ["up", "up", "up", "up"];
     return ORDEN.map(function (n) {
@@ -76,12 +76,12 @@
       caja.appendChild(lienzo);
       cab.appendChild(caja);
       cab.classList.add("sp-con-escena");
-      escena = SpawnEstado.build(est); firma = f;
+      escena = SpawnEstado.build(est); escena.zoom = ZOOM; firma = f;
       var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (jugador) jugador.stop();
       jugador = Vox.player([{ cv: lienzo, S: escena }], quieto);
     } else if (f !== firma && jugador) {
-      escena = SpawnEstado.build(est); firma = f;
+      escena = SpawnEstado.build(est); escena.zoom = ZOOM; firma = f;
       jugador.swap(lienzo, escena);
     }
   }

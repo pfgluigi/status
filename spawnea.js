@@ -53,6 +53,39 @@
     });
   }
 
+  // ---- La escena de la mascota en la cabecera (motor de las guías de la tienda) ----
+  var ORDEN = ["Tienda", "Panel de control", "Servidores de juego eu1", "Servidores de juego eu2"];
+  var jugador = null, lienzo = null, escena = null, firma = "";
+  function estados() {
+    if (!resumen) return ["up", "up", "up", "up"];
+    return ORDEN.map(function (n) {
+      var s = resumen.filter(function (x) { return x.name === n; })[0];
+      return s && s.status ? s.status : "up";
+    });
+  }
+  function escenaEnCabecera() {
+    if (!window.SpawnEstado || !window.Vox) return;
+    var cab = document.querySelector("main > header");
+    if (!cab) return;
+    var est = estados(), f = est.join(",");
+    if (!cab.querySelector(".sp-escena")) {
+      var caja = document.createElement("div");
+      caja.className = "sp-escena";
+      caja.setAttribute("aria-hidden", "true");
+      lienzo = document.createElement("canvas");
+      caja.appendChild(lienzo);
+      cab.appendChild(caja);
+      cab.classList.add("sp-con-escena");
+      escena = SpawnEstado.build(est); firma = f;
+      var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (jugador) jugador.stop();
+      jugador = Vox.player([{ cv: lienzo, S: escena }], quieto);
+    } else if (f !== firma && jugador) {
+      escena = SpawnEstado.build(est); firma = f;
+      jugador.swap(lienzo, escena);
+    }
+  }
+
   function limpiar() {
     if (document.title === "Spawnea") document.title = "Estado de Spawnea";
     document.querySelectorAll("main > article").forEach(function (a) {
@@ -64,11 +97,12 @@
       });
     });
     pintar();
+    escenaEnCabecera();
   }
 
   fetch(FUENTE, { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { if (Array.isArray(j)) { resumen = j; pintar(); } })
+    .then(function (j) { if (Array.isArray(j)) { resumen = j; pintar(); escenaEnCabecera(); } })
     .catch(function () {});
 
   new MutationObserver(limpiar).observe(document.documentElement, { childList: true, subtree: true, characterData: true });

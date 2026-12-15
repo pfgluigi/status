@@ -179,30 +179,19 @@ html body section.live-status { display: grid; gap: 12px; }
 html body section.live-status article + article { margin-top: 0; }
 
 html body section.live-status article {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
   padding: 16px 18px 18px;
   background-image: none !important;
-  overflow: hidden; isolation: isolate;
   transition: border-color 0.17s, transform 0.22s cubic-bezier(0.25, 1, 0.5, 1);
 }
 html body section.live-status article:hover { border-color: #4a5a50 !important; transform: translateY(-2px); }
 
-/* La gráfica de la semana, en verde y fundida por la izquierda */
-html body section.live-status article::before {
-  content: ""; position: absolute; z-index: -1; inset: 34% 0 0 30%;
-  pointer-events: none;
-  background: linear-gradient(to top, rgb(73 207 130 / 0.02), rgb(73 207 130 / 0.30));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%), var(--background);
-  -webkit-mask-size: 100% 100%, 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 55%), var(--background);
-  mask-size: 100% 100%, 100% 100%;
-  mask-repeat: no-repeat;
-  mask-composite: intersect;
-}
-html body section.live-status article.down::before { background: linear-gradient(to top, rgb(229 102 107 / 0.02), rgb(229 102 107 / 0.32)); }
-html body section.live-status article.degraded::before { background: linear-gradient(to top, rgb(250 183 0 / 0.02), rgb(250 183 0 / 0.30)); }
+/* Sin milisegundos ni gráfica de respuesta: se miden desde los servidores de
+   GitHub (EE. UU.), no desde España, y daban una idea falsa de lentitud.
+   Solo se enseña si funciona y la disponibilidad. */
+html body section.live-status article > div + div { display: none; }
+html body main dl dt:nth-of-type(2), html body main dl dd:nth-of-type(2) { display: none; }
+html body main section:has(canvas) { display: none; }
 
 html body section.live-status h4 {
   grid-column: 1 / -1;
@@ -226,8 +215,9 @@ html body section.live-status article.degraded h4::before { background: var(--sp
 html body section.live-status article.degraded h4::after { content: "Lento"; color: var(--sp-gold); background: rgb(250 183 0 / 0.12); }
 
 html body section.live-status article > div {
-  display: flex; flex-direction: column; gap: 2px;
-  font-size: 12.5px; color: var(--sp-mut);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-top: 12px; border-top: 1px solid #1e2621;
+  font-size: 13px; color: var(--sp-mut);
 }
 html body section.live-status .data {
   padding: 0 !important; background: none !important;

@@ -189,7 +189,7 @@ html body section.live-status article:hover { border-color: #4a5a50 !important; 
 /* Sin milisegundos ni gráfica de respuesta: se miden desde los servidores de
    GitHub (EE. UU.), no desde España, y daban una idea falsa de lentitud.
    Solo se enseña si funciona y la disponibilidad. */
-html body section.live-status article > div + div { display: none; }
+html body section.live-status article > div + div:not(.sp-dias) { display: none; }
 html body main dl dt:nth-of-type(2), html body main dl dd:nth-of-type(2) { display: none; }
 html body main section:has(canvas) { display: none; }
 
@@ -226,8 +226,12 @@ html body section.live-status .data {
 }
 
 /* Disponibilidad de los últimos 30 días (las barras las pone spawnea.js) */
-html body section.live-status .sp-dias { position: relative; z-index: 2; display: grid; gap: 6px; }
-html body section.live-status .sp-barras { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+html body section.live-status article > div.sp-dias {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px;
+  padding-top: 2px; border-top: 0;
+}
+html body section.live-status .sp-barras { display: flex; align-items: flex-end; gap: 3px; height: 34px; width: 100%; }
 html body section.live-status .sp-barras i {
   flex: 1; height: 100%; border-radius: 3px;
   background: linear-gradient(to top, rgb(73 207 130 / 0.35), var(--sp-ok));
@@ -237,7 +241,7 @@ html body section.live-status .sp-barras i {
 html body section.live-status .sp-barras i:hover { filter: brightness(1.25); transform: scaleY(1.08); transform-origin: bottom; }
 html body section.live-status .sp-barras i.med { background: linear-gradient(to top, rgb(250 183 0 / 0.35), var(--sp-gold)); box-shadow: 0 0 10px -2px rgb(250 183 0 / 0.4); }
 html body section.live-status .sp-barras i.mal { background: linear-gradient(to top, rgb(229 102 107 / 0.35), var(--sp-bad)); box-shadow: 0 0 10px -2px rgb(229 102 107 / 0.45); }
-html body section.live-status .sp-barras i.nd { height: 40%; background: #222b26; box-shadow: none; }
+html body section.live-status .sp-barras i.nd { background: #1c241f; box-shadow: none; }
 html body section.live-status .sp-leyenda { display: flex; justify-content: space-between; font-size: 11.5px; color: #6b7269; }
 
 /* ---------- Incidencias, mantenimientos y páginas de cada servicio ---------- */

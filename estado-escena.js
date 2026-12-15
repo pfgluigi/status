@@ -54,12 +54,24 @@ window.SpawnEstado = (() => {
     // ---- el visto (o la exclamación) que flota encima del panel ----
     S.part('marca', P.A.bob(0.35, 1.8));
     const mark = allUp ? C.green : C.red;
-    const cells = allUp
-      ? [[0, 2], [1, 1], [2, 0], [3, 1], [4, 2], [5, 3]]   // ✓ (x, altura)
-      : [[2, 0], [2, 2], [2, 3], [2, 4]];                 // !
-    for (const [cx, cz] of cells) S.put(bx + 2 + cx, by, bh + 2 + cz, mark, true);
+    // Se dibuja en la pantalla, no en bloques: en perspectiva el eje x baja hacia la
+    // derecha, así que cada punto (derecha, arriba) se pasa a (x, z) compensándolo;
+    // si no, el brazo largo del visto queda casi plano y no parece un visto.
+    const U = Math.cos(Math.PI / 6), r3 = v => Math.round(v * 1000) / 1000;
+    const trazo = (pts, x0, z0) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.28);
+        for (let k = 0; k <= n; k++) {
+          const dx = (a[0] + (b[0] - a[0]) * k / n) / U, up = a[1] + (b[1] - a[1]) * k / n;
+          S.put(r3(x0 + dx), by, r3(z0 + dx / 2 + up), mark, true, 0, 0.8);
+        }
+      }
+    };
+    const mx = bx + 3, mz = bh + 1.2;
+    if (allUp) trazo([[-1.6, 1.6], [0, 0], [3.4, 3.4]], mx, mz);                 // ✓
+    else { trazo([[0.8, 1.4], [0.8, 4]], mx, mz); trazo([[0.8, 0], [0.8, 0.1]], mx, mz); } // !
     base(S);
-    P.glints(S, bx + 4.5, by + 0.5, bh + 3.5, mark, 4, 2.6);
+    P.glints(S, mx + 1.5, by + 0.5, mz + 2.5, mark, 4, 2.6);
 
     // ---- el servidor de al lado, con sus luces ----
     P.rack(S, 0, 4, 0, 7);
@@ -71,7 +83,7 @@ window.SpawnEstado = (() => {
     finish(S);
     S.stillT = 0.9;
     S.zoom = 0.92;
-    S.focus = [7.5, 4.5, 10];
+    S.focus = [7.5, 4.5, 10.5];
     return S;
   }
 

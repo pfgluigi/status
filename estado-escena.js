@@ -71,7 +71,7 @@ window.SpawnEstado = (() => {
     finish(S);
     S.stillT = 0.9;
     S.zoom = 0.92;
-    S.focus = [7.5, 4.5, 8];
+    S.focus = [7.5, 4.5, 10];
     return S;
   }
 
